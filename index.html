@@ -1,11 +1,1100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Human Reserved</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bjarne Slipsager | Agile AI Delivery, Foredrag & Undervisning</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome til ikoner -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            sand: {
+              50: '#F8FAFC',
+              100: '#F5F2EB',
+              200: '#EBE5D8',
+              300: '#DCD3C0',
+            },
+            brass: {
+              400: '#F59E0B',
+              500: '#D97706',
+              600: '#B45309',
+              700: '#92400E',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body>
-  <h1>Human Reserved</h1>
+<body class="bg-sand-50 text-midnight-900 font-sans antialiased selection:bg-brass-500 selection:text-white overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR
+  ====================================================================== -->
+  <header class="sticky top-0 z-50 bg-midnight-900/95 backdrop-blur-md border-b border-midnight-800 text-sand-50 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand / Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brass-500 to-brass-600 flex items-center justify-center text-midnight-950 font-serif font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+            BS
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-lg tracking-tight text-white leading-none">Bjarne Slipsager</span>
+            <span class="block text-xs text-brass-400 font-medium tracking-wider uppercase mt-1">Agile AI &amp; Human Reserved</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-300">
+          <a href="#profil" class="hover:text-brass-400 transition-colors py-2">Profil &amp; Purpose</a>
+          <a href="#ydelser" class="hover:text-brass-400 transition-colors py-2">Ydelser</a>
+          <a href="#human-reserved" class="hover:text-brass-400 transition-colors py-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-brass-500"></span>
+            Human Reserved
+          </a>
+          <a href="#baggrund" class="hover:text-brass-400 transition-colors py-2">Baggrund &amp; Erfaring</a>
+          <a href="#kontakt" class="ml-2 px-5 py-2.5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight-950 font-semibold transition-all shadow-sm hover:shadow-md">
+            Book en snak
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Åbn menu" class="lg:hidden p-3 rounded-xl text-slate-300 hover:text-white hover:bg-midnight-800 focus:outline-none">
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-midnight-900 border-t border-midnight-800 px-4 pt-3 pb-6 space-y-2">
+      <a href="#profil" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-midnight-800 hover:text-brass-400">Profil &amp; Purpose</a>
+      <a href="#ydelser" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-midnight-800 hover:text-brass-400">Ydelser (Konsulent, Foredrag, Undervisning)</a>
+      <a href="#human-reserved" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brass-400 hover:bg-midnight-800">Human Reserved (Keynote + Live Sax)</a>
+      <a href="#baggrund" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-midnight-800 hover:text-brass-400">Baggrund &amp; Erfaring</a>
+      <div class="pt-2">
+        <a href="#kontakt" class="mobile-nav-link block w-full text-center px-5 py-3.5 rounded-xl bg-brass-500 text-midnight-950 font-semibold shadow-md">
+          Kontakt / Book en snak
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION
+  ====================================================================== -->
+  <section id="top" class="relative bg-midnight-900 text-sand-50 overflow-hidden border-b border-midnight-800">
+    <!-- Subtil baggrundsglød -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brass-500/10 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Venstre kolonne: Budskab & CTA -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-midnight-800/90 border border-midnight-700 text-brass-400 text-xs sm:text-sm font-semibold tracking-wide">
+            <i class="fa-solid fa-compass"></i>
+            <span>Agile AI Delivery Manager, Forandringsagent &amp; Foredragsholder</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.12] tracking-tight">
+            Broen mellem <span class="text-brass-400 italic">teknologisk acceleration</span> og menneskelig dømmekraft
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+            Jeg hjælper virksomheder, ledere og teams med at omsætte AI fra abstrakt strategi til trygge, værdiskabende arbejdsgange – hvor hurtig iterativ leverance går hånd i hånd med god governance, kritisk tænkning og levende nærvær.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#kontakt" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brass-500 hover:bg-brass-400 text-midnight-950 font-bold text-base shadow-lg shadow-brass-500/20 transition-all">
+              <span>Book en uforpligtende sparring</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#human-reserved" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-midnight-800 hover:bg-midnight-700 text-white border border-midnight-700 font-semibold text-base transition-all">
+              <i class="fa-solid fa-music text-brass-400"></i>
+              <span>Se foredraget Human Reserved</span>
+            </a>
+          </div>
+
+          <!-- Hurtige nøglepunkter -->
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-midnight-800/80 max-w-xl text-sm">
+            <div>
+              <span class="block text-white font-bold text-base">Aarhus &amp; DK</span>
+              <span class="text-slate-400 text-xs sm:text-sm">Rådgivning &amp; events</span>
+            </div>
+            <div>
+              <span class="block text-white font-bold text-base">EU AI Act klar</span>
+              <span class="text-slate-400 text-xs sm:text-sm">Governance uden bøvl</span>
+            </div>
+            <div>
+              <span class="block text-white font-bold text-base">Keynote + Sax</span>
+              <span class="text-slate-400 text-xs sm:text-sm">Faglighed &amp; nærvær</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Højre kolonne: T-formet profilkort -->
+        <div class="lg:col-span-5">
+          <div class="bg-midnight-800/80 backdrop-blur-md border border-midnight-700 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+            <div class="flex items-center justify-between pb-6 border-b border-midnight-700">
+              <div class="flex items-center gap-4">
+                <!-- Profil-initialer / Portrætramme -->
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brass-500 to-amber-700 flex items-center justify-center text-midnight-950 font-serif font-bold text-2xl shadow-inner shrink-0">
+                  BS
+                </div>
+                <div>
+                  <h2 class="font-serif text-xl font-bold text-white">Bjarne Slipsager</h2>
+                  <p class="text-sm text-brass-400 font-medium">Systemforståelse &amp; menneskelig resonans</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-midnight-900 text-slate-300 border border-midnight-700">
+                T-formet profil
+              </span>
+            </div>
+
+            <!-- T-formet oversigt: Bredde + Dybde -->
+            <div class="mt-6 space-y-4">
+              <div class="bg-midnight-900/90 rounded-2xl p-4 border border-midnight-700/70">
+                <p class="text-xs font-bold uppercase tracking-wider text-brass-400 mb-2">Bredden: Brobygger på tværs</p>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Taler flydende mellem udviklere, arkitekter, topledelse og slutbrugere – uden at blive forblændet af tech-hype eller handlingslammet af jura.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex items-start gap-3 bg-midnight-900/60 p-3.5 rounded-xl border border-midnight-700/50">
+                  <i class="fa-solid fa-microchip text-brass-400 mt-1"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-white">Svagstrømsingeniør</p>
+                    <p class="text-xs text-slate-400">&amp; Cand.it</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 bg-midnight-900/60 p-3.5 rounded-xl border border-midnight-700/50">
+                  <i class="fa-solid fa-diagram-project text-brass-400 mt-1"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-white">PRINCE2 &amp; SAFe 6.0</p>
+                    <p class="text-xs text-slate-400">Agil leverance &amp; governance</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 bg-midnight-900/60 p-3.5 rounded-xl border border-midnight-700/50">
+                  <i class="fa-solid fa-chalkboard-user text-brass-400 mt-1"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-white">Erfaren Lektor</p>
+                    <p class="text-xs text-slate-400">Formidling &amp; AI Literacy</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 bg-midnight-900/60 p-3.5 rounded-xl border border-midnight-700/50">
+                  <i class="fa-solid fa-saxophone text-brass-400 mt-1"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-white">Live Saxofonist</p>
+                    <p class="text-xs text-slate-400">Nærvær &amp; livesax.dk</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-midnight-700 flex items-center justify-between text-xs text-slate-400">
+              <span>Baseret i Aarhus C</span>
+              <a href="https://livesax.dk" target="_blank" rel="noopener noreferrer" class="text-brass-400 hover:underline font-medium inline-flex items-center gap-1">
+                <span>Besøg livesax.dk</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. PROFIL & PURPOSE SECTION
+  ====================================================================== -->
+  <section id="profil" class="py-16 sm:py-24 bg-sand-100 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Profil &amp; Purpose</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-midnight-900 mt-2">
+          Hvorfor AI-forandringer lykkes i mennesketempo
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed">
+          Mange organisationer sidder fast mellem to grøfter: Enten løber medarbejderne i gang med ustruktureret skygge-AI uden overblik, eller også går alt i stå i tungt bureaukrati. Mit drivmiddel er at bygge broen imellem.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Kort 1 -->
+        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sand-200 hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-brass-600 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-midnight-900 mb-3">Fra skak til squash</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            AI har ændret udviklingstempoet fra flerårige planer til ugentlige justeringer. Jeg hjælper teams med at arbejde hurtigt og eksperimenterende – uden at miste retning, sporbarhed eller ro i maven.
+          </p>
+        </div>
+
+        <!-- Kort 2 -->
+        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sand-200 hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-brass-600 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-midnight-900 mb-3">Governance som autoværn</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            EU’s AI Act behøver ikke være en håndbremse. Jeg omsætter krav om gennemsigtighed, <em>AI Literacy</em> og menneskeligt tilsyn til enkle arbejdsgange, der gør det trygt at give gas.
+          </p>
+        </div>
+
+        <!-- Kort 3 -->
+        <div class="bg-white rounded-2xl p-7 shadow-sm border border-sand-200 hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-brass-600 flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-users-rays"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-midnight-900 mb-3">Undgå "The Opt-Out Problem"</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Teknologi på en server ændrer ikke verden af sig selv. Vi vinder ikke ved at lade et A-hold stikke af med værktøjerne, men ved at styrke hele holdets autonomi, mestring og samhørighed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. INTERACTIVE SERVICE SELECTOR / PILLAR CARDS (YDELSER)
+  ====================================================================== -->
+  <section id="ydelser" class="py-16 sm:py-24 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Ydelser &amp; Formater</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-midnight-900 mt-2">
+            Tre måder vi kan arbejde sammen på
+          </h2>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base max-w-md">
+          Vælg et fokusområde herunder for at se konkrete leverancer, formater og hvordan vi kommer hurtigt i gang.
+        </p>
+      </div>
+
+      <!-- Interaktive Faner (Tabs) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8" role="tablist" aria-label="Vælg ydelse">
+        <button type="button" data-service-tab="konsulent" class="service-tab-btn active text-left p-6 rounded-2xl border-2 border-brass-500 bg-midnight-900 text-white shadow-lg transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-brass-500/20 text-brass-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-layer-group"></i>
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brass-500 text-midnight-950">Rådgivning</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold">Agil AI-Governance &amp; Delivery</h3>
+          <p class="text-sm text-slate-300 mt-1.5">Fra eksperiment til sikker, lovlig drift uden tungt bureaukrati.</p>
+        </button>
+
+        <button type="button" data-service-tab="foredrag" class="service-tab-btn text-left p-6 rounded-2xl border-2 border-sand-200 bg-white text-midnight-900 hover:border-brass-400 transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-brass-600 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-microphone-lines"></i>
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sand-100 text-slate-700">Keynote + Sax</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold">Foredrag: HUMAN RESERVED</h3>
+          <p class="text-sm text-slate-600 mt-1.5">45–60 min. keynote om mennesket i AI-æraen – med live saxofon.</p>
+        </button>
+
+        <button type="button" data-service-tab="undervisning" class="service-tab-btn text-left p-6 rounded-2xl border-2 border-sand-200 bg-white text-midnight-900 hover:border-brass-400 transition-all cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-brass-600 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sand-100 text-slate-700">Workshops</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold">AI Literacy &amp; Kritisk Dømmekraft</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Praksisnær kompetenceudvikling og EU AI Act Art. 4 træning.</p>
+        </button>
+      </div>
+
+      <!-- Detalje-panel for valgt ydelse -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-sand-200 shadow-sm">
+        
+        <!-- PANEL 1: Rådgivning & Agil AI-Governance -->
+        <div id="service-panel-konsulent" class="service-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brass-600">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>Til SMV’er, IT-organisationer &amp; projektteams</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-midnight-900">
+              Agil AI-Governance &amp; AI Act Readiness
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              Store konsulenthuse leverer tunge juridiske rapporter, som sjældent virker i hverdagen. Jeg arbejder som praktisk brobygger mellem jeres forretning, udvikling og compliance – så I får overblik over jeres AI-løsninger, styr på risici og klare arbejdsgange for menneskeligt tilsyn.
+            </p>
+            <ul class="space-y-3 pt-2">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-brass-600 mt-1"></i>
+                <span class="text-slate-700"><strong>AI-register &amp; kortlægning:</strong> Overblik over eksisterende og skjulte AI-funktioner i jeres værktøjer og projekter.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-brass-600 mt-1"></i>
+                <span class="text-slate-700"><strong>Agil risikoklassificering:</strong> Hvad falder under minimal risiko, gennemsigtighedskrav (Art. 50) eller højrisiko?</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-brass-600 mt-1"></i>
+                <span class="text-slate-700"><strong>Human-in-the-loop design:</strong> Konkrete arbejdsgange for reelt menneskeligt tilsyn (Art. 14) frem for papir-stempler.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-brass-600 mt-1"></i>
+                <span class="text-slate-700"><strong>Integration i Scrum / PRINCE2:</strong> Indbyg AI-tjek i jeres eksisterende ceremonies og projekt-gates.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="lg:col-span-5 bg-sand-100 rounded-2xl p-6 sm:p-7 border border-sand-200 space-y-5">
+            <h4 class="font-serif text-lg font-bold text-midnight-900">Typiske samarbejdsformer</h4>
+            <div class="space-y-4 text-sm">
+              <div class="bg-white p-4 rounded-xl border border-sand-200">
+                <span class="font-bold text-midnight-900 block">AI Overblik &amp; Roadmap (2–4 uger)</span>
+                <span class="text-slate-600">Afgrænset fastpris-forløb med kortlægning, risikovurdering og konkret handlingsplan.</span>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-sand-200">
+                <span class="font-bold text-midnight-900 block">Fractional AI Delivery Lead</span>
+                <span class="text-slate-600">Fast tilknytning 1–2 dage om ugen som projektleder, Scrum Master eller forandringsagent.</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectInquiryAndScroll('Konsulent/Rådgivning')" class="w-full py-3.5 px-5 rounded-xl bg-midnight-900 hover:bg-midnight-800 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+              <span>Forespørg på rådgivning</span>
+              <i class="fa-solid fa-arrow-right text-brass-400"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 2: Foredrag HUMAN RESERVED -->
+        <div id="service-panel-foredrag" class="service-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brass-600">
+              <i class="fa-solid fa-music"></i>
+              <span>Konferencer, lederseminarer &amp; firmaevents</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-midnight-900">
+              HUMAN RESERVED – Keynote &amp; Live Saxofon
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              Mange AI-oplæg efterlader publikum med enten teknisk overvældelse eller tørre paragraffer. I <strong>HUMAN RESERVED</strong> forener jeg skarpe perspektiver på agil ledelse, motivation (selvbestemmelsesteorien) og EU’s spilleregler med <strong>live saxofon direkte på scenen</strong>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="p-4 rounded-xl bg-sand-50 border border-sand-200">
+                <span class="text-xs font-bold text-brass-600 uppercase">Faglig dybde</span>
+                <p class="text-sm text-slate-700 mt-1">Fra skak til squash, <em>the opt-out problem</em> og de 3 menneskelige grundbehov på arbejdspladsen.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-sand-50 border border-sand-200">
+                <span class="text-xs font-bold text-brass-600 uppercase">Sanseligt nærvær</span>
+                <p class="text-sm text-slate-700 mt-1">Musikalske pusterum, der regulerer energien i rummet og demonstrerer det, algoritmer ikke kan kopiere.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-midnight-900 text-sand-50 rounded-2xl p-6 sm:p-7 space-y-4">
+            <h4 class="font-serif text-lg font-bold text-brass-400">Tre fleksible eventpakker</h4>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-midnight-800 border border-midnight-700">
+                <span class="font-bold text-white block">1. Keynote &amp; Live Sax (45–60 min.)</span>
+                <span class="text-slate-300 text-xs">Oplæg inkl. 2–3 musikalske indslag på scenen. Ideelt efter frokost eller som faglig finale.</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-midnight-800 border border-midnight-700">
+                <span class="font-bold text-white block">2. Fagdag + Reception</span>
+                <span class="text-slate-300 text-xs">Keynote på 45 min. + 45–60 min. lounge- og nu-jazz-saxofon til efterfølgende netværk.</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-midnight-800 border border-midnight-700">
+                <span class="font-bold text-white block">3. "Day-to-Night" (Konference + Fest)</span>
+                <span class="text-slate-300 text-xs">Keynote om eftermiddagen + hybrid DJ &amp; Live Sax til firmafesten om aftenen (én samlet leverandør).</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectInquiryAndScroll('Foredrag: Human Reserved')" class="w-full py-3.5 px-5 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <span>Book foredrag til jeres event</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 3: Undervisning & AI Literacy -->
+        <div id="service-panel-undervisning" class="service-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brass-600">
+              <i class="fa-solid fa-brain"></i>
+              <span>Vidensarbejdere, undervisere, ledere &amp; teams</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-midnight-900">
+              AI Literacy &amp; Kritisk Dømmekraft-workshops
+            </h3>
+            <p class="text-slate-600 leading-relaxed">
+              EU’s AI Act (Artikel 4) pålægger organisationer at sikre tilstrækkelige AI-færdigheder hos medarbejderne. Samtidig viser forskning, at ukritisk brug af altid-behagelige chatbots kan svække vores kritiske tænkning. Med min baggrund som lektor designer jeg praksisnær undervisning, der løfter fagligheden.
+            </p>
+            <ul class="space-y-3 pt-2">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-brass-600 mt-1"></i>
+                <span class="text-slate-700"><strong>Multi-model &amp; kritisk validering:</strong> Lær at sætte forskellige AI-modeller op mod hinanden (argumenter <em>for og imod</em>) frem for blind tillid til ét svar.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-brass-600 mt-1"></i>
+                <span class="text-slate-700"><strong>AI som tanke-forstærker:</strong> Brug AI til research, struktur og sparringsmodstand uden at afgive egen faglig stolthed.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-brass-600 mt-1"></i>
+                <span class="text-slate-700"><strong>Spileregler i øjenhøjde:</strong> Praktisk forståelse af datasikkerhed, ophavsret, mærkning og intern AI-politik.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="lg:col-span-5 bg-sand-100 rounded-2xl p-6 sm:p-7 border border-sand-200 space-y-5">
+            <h4 class="font-serif text-lg font-bold text-midnight-900">Workshop-formater</h4>
+            <div class="space-y-4 text-sm">
+              <div class="bg-white p-4 rounded-xl border border-sand-200">
+                <span class="font-bold text-midnight-900 block">Halvdags AI Literacy Lab (3,5 timer)</span>
+                <span class="text-slate-600">Hands-on øvelser på egne arbejdsopgaver + fælles formulering af teamets AI-spilleregler.</span>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-sand-200">
+                <span class="font-bold text-midnight-900 block">Underviser- &amp; Lederspor</span>
+                <span class="text-slate-600">Fokus på vurdering, læringsdesign og hvordan man fastholder refleksion og kritisk sans.</span>
+              </div>
+            </div>
+            <button type="button" onclick="selectInquiryAndScroll('Workshop/Undervisning')" class="w-full py-3.5 px-5 rounded-xl bg-midnight-900 hover:bg-midnight-800 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+              <span>Planlæg en workshop</span>
+              <i class="fa-solid fa-arrow-right text-brass-400"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. INTERACTIVE 'HUMAN RESERVED' CONCEPT EXPLORER
+  ====================================================================== -->
+  <section id="human-reserved" class="py-16 sm:py-24 bg-midnight-900 text-sand-50 border-y border-midnight-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brass-500/15 text-brass-400 text-xs font-bold uppercase tracking-widest border border-brass-500/30">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Interaktivt Koncept-værktøj</span>
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-4">
+          Human Reserved i praksis
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+          Jo dygtigere algoritmerne bliver til hastighed og mønstre, desto vigtigere bliver det, at vi bevidst tegner stregen for det menneskelige rum. Udforsk balancen – og test dit eget teams AI-parathed herunder.
+        </p>
+      </div>
+
+      <!-- DEL A: Interaktiv Balance-vælger (AI-Accelereret vs. Human Reserved) -->
+      <div class="bg-midnight-800/70 border border-midnight-700 rounded-3xl p-6 sm:p-10 mb-14 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-midnight-700">
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-white">Kernebalancen: Hvem gør hvad?</h3>
+            <p class="text-sm text-slate-400 mt-1">Skift fokus mellem maskinens styrke, menneskets domæne eller se samspillet.</p>
+          </div>
+          <!-- Toggle knapper -->
+          <div class="inline-flex rounded-xl bg-midnight-950 p-1.5 border border-midnight-700 self-start">
+            <button type="button" data-balance-view="both" class="balance-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brass-500 text-midnight-950 transition-all">
+              Begge sider
+            </button>
+            <button type="button" data-balance-view="ai" class="balance-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+              AI-Accelereret
+            </button>
+            <button type="button" data-balance-view="human" class="balance-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+              Human Reserved
+            </button>
+          </div>
+        </div>
+
+        <div id="balance-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <!-- Venstre kort: AI-Accelereret -->
+          <div id="card-ai" class="bg-midnight-900 rounded-2xl p-6 sm:p-8 border border-midnight-700 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Hastighed &amp; Skala</span>
+              <i class="fa-solid fa-microchip text-slate-400 text-xl"></i>
+            </div>
+            <h4 class="font-serif text-2xl font-bold text-white mb-5">AI-Accelereret</h4>
+            <ul class="space-y-4 text-sm sm:text-base text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-midnight-800 text-slate-300 flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+                <span><strong class="text-white">Hurtig analyse &amp; udkast:</strong> Fra skak til squash med prototyper og mønstre på sekunder.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-midnight-800 text-slate-300 flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+                <span><strong class="text-white">Kognitiv aflastning:</strong> Tung informationsbearbejdning og strukturering uden træthed.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-midnight-800 text-slate-300 flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
+                <span><strong class="text-white">Skalerbar drift:</strong> Gentagelse, opsummering og teknisk leverance i høj fart.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Højre kort: Human Reserved -->
+          <div id="card-human" class="bg-gradient-to-br from-amber-950/50 to-midnight-900 rounded-2xl p-6 sm:p-8 border-2 border-brass-500/60 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-brass-400">Mening &amp; Dømmekraft</span>
+              <i class="fa-solid fa-heart-pulse text-brass-400 text-xl"></i>
+            </div>
+            <h4 class="font-serif text-2xl font-bold text-white mb-5">Human Reserved</h4>
+            <ul class="space-y-4 text-sm sm:text-base text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brass-500/20 text-brass-400 flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+                <span><strong class="text-white">Kritisk dømmekraft &amp; etik:</strong> Retning, værdier og ansvaret for beslutningen.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brass-500/20 text-brass-400 flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+                <span><strong class="text-white">Tillid, empati &amp; relationer:</strong> Ægte menneskelig kontakt og psykologisk tryghed.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-brass-500/20 text-brass-400 flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
+                <span><strong class="text-white">Nærvær &amp; improvisation:</strong> Aflæsning af rummet og det levende møde her og nu.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="text-center text-brass-400 font-serif italic text-lg sm:text-xl mt-8">
+          "AI løser det tekniske – mennesker løser forandringen, tilliden og musikken i rummet."
+        </p>
+      </div>
+
+      <!-- DEL B: Interaktiv 3-punkts SDT-tjekliste (Selvbestemmelsesteorien) -->
+      <div class="bg-sand-100 text-midnight-900 rounded-3xl p-6 sm:p-10 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Selvbestemmelsesteori i AI-æraen</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-midnight-900">
+              Test jeres næste AI-initiativ
+            </h3>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Når I indfører et nyt AI-værktøj i teamet, styrker det så den indre motivation – eller undergraver det os? Vurder jeres nuværende praksis på de tre psykologiske grundbehov og få øjeblikkelig sparring.
+            </p>
+            <div class="p-4 rounded-2xl bg-white border border-sand-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase text-slate-500">Jeres Human-Score</span>
+                <span id="sdt-score-label" class="text-sm font-bold text-brass-600">6 / 9 point</span>
+              </div>
+              <div class="w-full h-3 bg-sand-200 rounded-full overflow-hidden">
+                <div id="sdt-progress-bar" class="h-full bg-brass-500 transition-all duration-300" style="width: 66%;"></div>
+              </div>
+              <p id="sdt-feedback-text" class="text-xs sm:text-sm text-slate-700 mt-3 leading-relaxed font-medium">
+                I er godt på vej, men vær opmærksom på, at AI ikke reducerer fagfolk til passive kontrollører af maskinens output.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <!-- 1. Autonomi -->
+            <div class="bg-white p-5 rounded-2xl border border-sand-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-brass-600 uppercase">1. Autonomi</span>
+                  <h4 class="font-bold text-midnight-900 text-base">Giver værktøjet mere handlerum – eller mere kontrol?</h4>
+                </div>
+                <select id="sdt-autonomy" onchange="updateSDTScore()" class="p-2.5 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-midnight-900 focus:outline-none focus:border-brass-500">
+                  <option value="1">1 – Topstyret / fastlåste prompts</option>
+                  <option value="2" selected>2 – Delvist frit inden for rammer</option>
+                  <option value="3">3 – Medarbejderne har reelt ejerskab</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 2. Kompetence -->
+            <div class="bg-white p-5 rounded-2xl border border-sand-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-brass-600 uppercase">2. Kompetence</span>
+                  <h4 class="font-bold text-midnight-900 text-base">Styrker det faglig stolthed – eller gør det os til gummistempler?</h4>
+                </div>
+                <select id="sdt-competence" onchange="updateSDTScore()" class="p-2.5 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-midnight-900 focus:outline-none focus:border-brass-500">
+                  <option value="1">1 – Vi godkender blot maskinens svar</option>
+                  <option value="2" selected>2 – Blandet aflastning og læring</option>
+                  <option value="3">3 – Løfter vores kritiske dømmekraft</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 3. Samhørighed -->
+            <div class="bg-white p-5 rounded-2xl border border-sand-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-brass-600 uppercase">3. Samhørighed</span>
+                  <h4 class="font-bold text-midnight-900 text-base">Styrker det samtalen mellem os – eller snakker vi kun med en skærm?</h4>
+                </div>
+                <select id="sdt-relatedness" onchange="updateSDTScore()" class="p-2.5 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-midnight-900 focus:outline-none focus:border-brass-500">
+                  <option value="1">1 – Hver sidder for sig med sin chatbot</option>
+                  <option value="2" selected>2 – Vi deler enkelte tips på møder</option>
+                  <option value="3">3 – Fælles sparring og videndeling i teamet</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. CREDIBILITY & TRACK RECORD SECTION (BAGGRUND & ERFARING)
+  ====================================================================== -->
+  <section id="baggrund" class="py-16 sm:py-24 bg-sand-50 border-b border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Baggrund &amp; Erfaring</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-midnight-900 mt-2">
+          Forankret i kompleks R&amp;D, uddannelse og live-scenen
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+          Min tilgang til AI-leverance og forandringsledelse bygger på mere end 20 års erfaring i krydsfeltet mellem teknologi, komplekse projekter, formidling og levende musik.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Erhvervserfaring tidslinje -->
+        <div class="lg:col-span-7 space-y-6">
+          <h3 class="font-serif text-xl font-bold text-midnight-900 border-b border-sand-200 pb-3">Udvalgte roller &amp; domæner</h3>
+
+          <div class="relative pl-6 border-l-2 border-brass-500 space-y-7">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brass-600">Kompleks Energi &amp; R&amp;D</span>
+              <h4 class="text-lg font-bold text-midnight-900">Vestas – Technical Project Manager &amp; Scrum Master</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Ledelse af tværfaglige udviklingsteams og R&amp;D-leverancer i et højt reguleret, teknisk komplekst miljø med fokus på agil eksekvering, risikostyring og interessenthåndtering.
+              </p>
+            </div>
+
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brass-600">Next-Gen Tech &amp; Startups</span>
+              <h4 class="text-lg font-bold text-midnight-900">Partisia &amp; Kwanify (Co-founder)</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Erfaring med avanceret kryptografi/Web3 (Partisia) samt opbygning af digitale produkter og forretningsudvikling som medstifter af Kwanify – fra hurtig validering til drift.
+              </p>
+            </div>
+
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brass-600">Videregående Uddannelse</span>
+              <h4 class="text-lg font-bold text-midnight-900">Lektor – UCL &amp; Erhvervsakademi Aarhus</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Undervisning, vejledning og eksamination inden for IT, systemudvikling, projektledelse og formidling. Stærkt blik for læringsdesign, refleksion og kritisk dømmekraft.
+              </p>
+            </div>
+
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brass-600">Musik &amp; Live Events</span>
+              <h4 class="text-lg font-bold text-midnight-900">Professionel Saxofonist – livesax.dk</h4>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Mange års erfaring som live-solist ved erhvervsarrangementer, konferencer, receptioner og fester i hele Danmark – med fokus på nærvær, dynamik og aflæsning af publikum.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uddannelse & Certificeringer -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="font-serif text-xl font-bold text-midnight-900 border-b border-sand-200 pb-3">Uddannelse &amp; Certificeringer</h3>
+
+          <div class="bg-white rounded-2xl p-6 border border-sand-200 shadow-sm space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-midnight-900 text-brass-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-midnight-900">Cand.it</h4>
+                <p class="text-xs text-slate-500">IT, organisation, forandring og digital produktudvikling</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-midnight-900 text-brass-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-wave-square"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-midnight-900">Svagstrømsingeniør</h4>
+                <p class="text-xs text-slate-500">Dyb teknisk og systemisk forståelse fra signal til software</p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-sand-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Metode-certificeringer</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-xl bg-sand-100 border border-sand-300 text-midnight-900 text-xs font-bold">
+                  PRINCE2 Practitioner
+                </span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-sand-100 border border-sand-300 text-midnight-900 text-xs font-bold">
+                  SAFe 6.0 Agilist / Scrum Master
+                </span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-sand-100 border border-sand-300 text-midnight-900 text-xs font-bold">
+                  EU AI Act Governance
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Citat-boks -->
+          <div class="bg-midnight-900 text-sand-50 rounded-2xl p-6 border border-midnight-800">
+            <i class="fa-solid fa-quote-left text-brass-400 text-2xl mb-3 block"></i>
+            <p class="font-serif italic text-base sm:text-lg text-slate-200 leading-relaxed">
+              "Mit kompas i enhver AI-forandring bygger på mod til at eksperimentere, fokus på reel værdi, åben nysgerrighed og tillid til de mennesker, der skal bære løsningen i hverdagen."
+            </p>
+            <p class="text-xs font-semibold text-brass-400 mt-4 uppercase tracking-wider">— Bjarne Slipsager</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. INTERACTIVE BOOKING / CONTACT INQUIRY SECTION
+  ====================================================================== -->
+  <section id="kontakt" class="py-16 sm:py-24 bg-sand-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Venstre kolonne: Kontaktinfo & direkte kanaler -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Kontakt &amp; Booking</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-midnight-900">
+            Skal vi tage en uforpligtende snak?
+          </h2>
+          <p class="text-slate-700 leading-relaxed">
+            Uanset om I står over for en konkret AI-udrulning, ønsker en workshop i kritisk dømmekraft eller planlægger næste konference eller firmaevent, tager jeg gerne 15 minutters uforpligtende sparring.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-sand-200 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-midnight-900 text-brass-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <span class="block text-xs font-bold uppercase text-slate-400">Base</span>
+                <span class="font-semibold text-midnight-900">Aarhus C — dækker hele Danmark</span>
+              </div>
+            </div>
+
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-sand-200 shadow-sm hover:border-brass-500 transition-colors group">
+              <div class="w-11 h-11 rounded-xl bg-midnight-900 text-brass-400 flex items-center justify-center shrink-0 group-hover:bg-brass-500 group-hover:text-midnight-950 transition-colors">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </div>
+              <div>
+                <span class="block text-xs font-bold uppercase text-slate-400">Netværk &amp; Opdateringer</span>
+                <span class="font-semibold text-midnight-900">Connect med Bjarne Slipsager på LinkedIn</span>
+              </div>
+            </a>
+
+            <a href="https://livesax.dk" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-white p-4 rounded-2xl border border-sand-200 shadow-sm hover:border-brass-500 transition-colors group">
+              <div class="w-11 h-11 rounded-xl bg-midnight-900 text-brass-400 flex items-center justify-center shrink-0 group-hover:bg-brass-500 group-hover:text-midnight-950 transition-colors">
+                <i class="fa-solid fa-music"></i>
+              </div>
+              <div>
+                <span class="block text-xs font-bold uppercase text-slate-400">Musik &amp; Live Saxofon</span>
+                <span class="font-semibold text-midnight-900">Se videoer &amp; setups på livesax.dk</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Højre kolonne: Interaktiv forespørgselsformular -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-sand-200 shadow-md">
+          <form id="inquiry-form" class="space-y-5">
+            <h3 class="font-serif text-2xl font-bold text-midnight-900">Send en forespørgsel</h3>
+
+            <!-- Valg af henvendelsestype -->
+            <div>
+              <label for="inquiry-type" class="block text-sm font-semibold text-midnight-900 mb-2">Hvad drejer henvendelsen sig om?</label>
+              <select id="inquiry-type" name="inquiryType" required class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-midnight-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brass-500">
+                <option value="Konsulent/Rådgivning">Konsulent / Agil AI-Governance &amp; Delivery</option>
+                <option value="Foredrag: Human Reserved">Foredrag: HUMAN RESERVED (Keynote + Live Sax)</option>
+                <option value="Workshop/Undervisning">Workshop / AI Literacy &amp; Kritisk Dømmekraft</option>
+                <option value="Day-to-Night Event">Day-to-Night Event (Fagdag + Reception / Fest)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-sm font-semibold text-midnight-900 mb-2">Dit navn *</label>
+                <input type="text" id="sender-name" name="name" required placeholder="F.eks. Mette Jensen" class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-midnight-900 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500" />
+              </div>
+              <div>
+                <label for="sender-org" class="block text-sm font-semibold text-midnight-900 mb-2">Virksomhed / Organisation</label>
+                <input type="text" id="sender-org" name="organization" placeholder="F.eks. Nordisk Energi A/S" class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-midnight-900 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-email" class="block text-sm font-semibold text-midnight-900 mb-2">E-mail *</label>
+                <input type="email" id="sender-email" name="email" required placeholder="navn@virksomhed.dk" class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-midnight-900 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500" />
+              </div>
+              <div>
+                <label for="preferred-date" class="block text-sm font-semibold text-midnight-900 mb-2">Ønsket periode / dato (valgfri)</label>
+                <input type="text" id="preferred-date" name="date" placeholder="F.eks. Forår 2027 eller uge 14" class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-midnight-900 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-sm font-semibold text-midnight-900 mb-2">Kort om jeres behov eller arrangement *</label>
+              <textarea id="sender-message" name="message" rows="4" required placeholder="Fortæl kort om jeres team, udfordring eller konferenceprogram..." class="w-full p-3.5 rounded-xl border border-sand-300 bg-sand-50 text-midnight-900 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-brass-500 hover:bg-brass-400 text-midnight-950 font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+              <span>Send forespørgsel</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+
+          <!-- Bekræftelsesboks (vises efter afsendelse i MVP'en) -->
+          <div id="inquiry-confirmation" class="hidden space-y-5 py-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-midnight-900">Tak for din henvendelse!</h3>
+            <p id="confirmation-summary" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+            <div class="p-4 rounded-2xl bg-sand-100 border border-sand-200 text-xs sm:text-sm text-slate-700">
+              <strong>MVP-funktion:</strong> Du kan også kopiere din forespørgsel direkte til udklipsholderen nedenfor, hvis du vil sende den direkte via din egen mailklient.
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" id="copy-inquiry-btn" class="px-5 py-3 rounded-xl bg-midnight-900 hover:bg-midnight-800 text-white text-sm font-semibold inline-flex items-center gap-2">
+                <i class="fa-regular fa-copy"></i>
+                <span id="copy-btn-text">Kopiér tekst til udklipsholder</span>
+              </button>
+              <button type="button" id="reset-inquiry-btn" class="px-5 py-3 rounded-xl bg-sand-200 hover:bg-sand-300 text-midnight-900 text-sm font-semibold">
+                Send en ny besked
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="bg-midnight-950 text-slate-400 py-12 border-t border-midnight-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <span class="font-serif font-bold text-white text-lg">Bjarne Slipsager</span>
+        <p class="text-xs text-slate-400 mt-1">Agile AI Delivery Manager • Forandringsagent • Foredragsholder • Live Saxofonist</p>
+      </div>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#profil" class="hover:text-brass-400 transition-colors">Profil</a>
+        <a href="#ydelser" class="hover:text-brass-400 transition-colors">Ydelser</a>
+        <a href="#human-reserved" class="hover:text-brass-400 transition-colors">Human Reserved</a>
+        <a href="https://livesax.dk" target="_blank" rel="noopener noreferrer" class="text-brass-400 hover:underline">livesax.dk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: INTERAKTIVITET (Mobilmenu, Tabs, Balance-toggle, SDT, Formular)
+  ====================================================================== -->
+  <script>
+    // 1. Mobilmenu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
+      });
+    });
+
+    // 2. Interaktiv Service Selector (Tabs)
+    const tabButtons = document.querySelectorAll('.service-tab-btn');
+    const servicePanels = document.querySelectorAll('.service-panel');
+
+    function activateServiceTab(targetKey) {
+      tabButtons.forEach(btn => {
+        const isTarget = btn.getAttribute('data-service-tab') === targetKey;
+        if (isTarget) {
+          btn.classList.remove('border-sand-200', 'bg-white', 'text-midnight-900');
+          btn.classList.add('border-brass-500', 'bg-midnight-900', 'text-white', 'shadow-lg');
+          const badge = btn.querySelector('span:last-child');
+          badge.classList.remove('bg-sand-100', 'text-slate-700');
+          badge.classList.add('bg-brass-500', 'text-midnight-950');
+          const subText = btn.querySelector('p');
+          subText.classList.remove('text-slate-600');
+          subText.classList.add('text-slate-300');
+        } else {
+          btn.classList.remove('border-brass-500', 'bg-midnight-900', 'text-white', 'shadow-lg');
+          btn.classList.add('border-sand-200', 'bg-white', 'text-midnight-900');
+          const badge = btn.querySelector('span:last-child');
+          badge.classList.remove('bg-brass-500', 'text-midnight-950');
+          badge.classList.add('bg-sand-100', 'text-slate-700');
+          const subText = btn.querySelector('p');
+          subText.classList.remove('text-slate-300');
+          subText.classList.add('text-slate-600');
+        }
+      });
+
+      servicePanels.forEach(panel => {
+        if (panel.id === `service-panel-${targetKey}`) {
+          panel.classList.remove('hidden');
+          panel.classList.add('grid');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('grid');
+        }
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activateServiceTab(btn.getAttribute('data-service-tab'));
+      });
+    });
+
+    // Hjælpefunktion fra service-kort til kontaktformular
+    function selectInquiryAndScroll(inquiryOption) {
+      const selectEl = document.getElementById('inquiry-type');
+      selectEl.value = inquiryOption;
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 3. Interaktiv Balance-vælger i Human Reserved sektionen
+    const balanceBtns = document.querySelectorAll('.balance-btn');
+    const cardAi = document.getElementById('card-ai');
+    const cardHuman = document.getElementById('card-human');
+    const balanceGrid = document.getElementById('balance-grid');
+
+    balanceBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.getAttribute('data-balance-view');
+
+        balanceBtns.forEach(b => {
+          b.classList.remove('bg-brass-500', 'text-midnight-950');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('bg-brass-500', 'text-midnight-950');
+        btn.classList.remove('text-slate-300');
+
+        if (view === 'both') {
+          cardAi.classList.remove('hidden', 'opacity-40');
+          cardHuman.classList.remove('hidden', 'opacity-40');
+          balanceGrid.classList.remove('md:grid-cols-1');
+          balanceGrid.classList.add('md:grid-cols-2');
+        } else if (view === 'ai') {
+          cardAi.classList.remove('hidden', 'opacity-40');
+          cardHuman.classList.add('hidden');
+          balanceGrid.classList.remove('md:grid-cols-2');
+          balanceGrid.classList.add('md:grid-cols-1');
+        } else if (view === 'human') {
+          cardHuman.classList.remove('hidden', 'opacity-40');
+          cardAi.classList.add('hidden');
+          balanceGrid.classList.remove('md:grid-cols-2');
+          balanceGrid.classList.add('md:grid-cols-1');
+        }
+      });
+    });
+
+    // 4. Interaktiv SDT-tjekliste beregner
+    function updateSDTScore() {
+      const a = parseInt(document.getElementById('sdt-autonomy').value, 10);
+      const c = parseInt(document.getElementById('sdt-competence').value, 10);
+      const r = parseInt(document.getElementById('sdt-relatedness').value, 10);
+      const total = a + c + r;
+      const pct = Math.round((total / 9) * 100);
+
+      document.getElementById('sdt-score-label').textContent = `${total} / 9 point`;
+      document.getElementById('sdt-progress-bar').style.width = `${pct}%`;
+
+      const feedbackEl = document.getElementById('sdt-feedback-text');
+      if (total <= 4) {
+        feedbackEl.textContent = 'Advarsel: Risiko for "The Opt-Out Problem" og tab af arbejdsglæde. AI opleves lige nu mere som styring end som støtte – lad os tage en snak om involvering og spilleregler.';
+      } else if (total <= 7) {
+        feedbackEl.textContent = 'I er godt på vej, men vær opmærksom på, at AI ikke reducerer fagfolk til passive kontrollører af maskinens output.';
+      } else {
+        feedbackEl.textContent = 'Stærkt fundament! I bruger AI som en reel løftestang, der styrker både faglig stolthed, handlerum og fælles dialog i teamet.';
+      }
+    }
+
+    // 5. Interaktiv Kontaktformular med bekræftelse og kopiering
+    const inquiryForm = document.getElementById('inquiry-form');
+    const inquiryConfirmation = document.getElementById('inquiry-confirmation');
+    const confirmationSummary = document.getElementById('confirmation-summary');
+    const copyInquiryBtn = document.getElementById('copy-inquiry-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+    const resetInquiryBtn = document.getElementById('reset-inquiry-btn');
+
+    let lastFormattedMessage = '';
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const type = document.getElementById('inquiry-type').value;
+      const name = document.getElementById('sender-name').value.trim();
+      const org = document.getElementById('sender-org').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const date = document.getElementById('preferred-date').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      const orgText = org ? ` fra ${org}` : '';
+      const dateText = date ? ` (Ønsket tidspunkt: ${date})` : '';
+
+      confirmationSummary.innerHTML = `Kære <strong>${name}</strong>${orgText}. Jeg har registreret din forespørgsel vedrørende <strong>${type}</strong>${dateText} og vender tilbage på <strong>${email}</strong> hurtigst muligt.`;
+
+      lastFormattedMessage = `Emne: Forespørgsel – ${type}\nNavn: ${name}${orgText}\nE-mail: ${email}\nPeriode/dato: ${date || 'Ikke angivet'}\n\nBesked:\n${message}`;
+
+      inquiryForm.classList.add('hidden');
+      inquiryConfirmation.classList.remove('hidden');
+    });
+
+    copyInquiryBtn.addEventListener('click', () => {
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = lastFormattedMessage;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        copyBtnText.textContent = 'Kopieret til udklipsholder!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Kopiér tekst til udklipsholder';
+        }, 2500);
+      } catch (err) {
+        copyBtnText.textContent = 'Kunne ikke kopiere automatisk';
+      }
+      document.body.removeChild(tempTextarea);
+    });
+
+    resetInquiryBtn.addEventListener('click', () => {
+      inquiryForm.reset();
+      inquiryConfirmation.classList.add('hidden');
+      inquiryForm.classList.remove('hidden');
+    });
+  </script>
 </body>
 </html>
